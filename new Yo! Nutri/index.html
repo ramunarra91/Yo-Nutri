@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yo Nutri!</title>
+    <link rel="logo" href="C:\Users\Sagar\OneDrive\Desktop\new Yo! Nutri\images\WhatsApp Image 2025-08-08 at 9.47.38 AM.jpeg">
+
+    <link rel="stylesheet" href="style.css">
+    
+    
+
+    <!-- for the header all icon -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   <!-- font style of the header section -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@200..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+   <!-- below bootstrap link is the hero section -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- for the font of footer section -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  
+  
+:root{
+  --page-bg:#f4dec4; --arch:#a57248; --ink:#3C2821; --muted:#8a7b6f;
+  --pill:#1e2d22; --pill-ink:#fff; --pill-muted:#eeeeee; --pill-muted-ink:#3C2821;
+  --badge:#0b8c00;  --card-gap:32px; --border:#e9e9e9;
+  --green:#0aa000; --green-ink:#0a7f00;
+}
+
+  
+*{font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{ background:var(--page-bg); color:var(--ink) }
+
+/* Top bar */
+header.topbar{ background:#fff;border-bottom:1px solid var(--border) }
+header .wrap{margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.cart-link{font-weight:900;color:#1a1a1a;text-decoration:none}
+
+/* Overlay */
+.overlay{ position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:.25s; z-index:1001 }
+.overlay.active{ opacity:1; pointer-events:auto }
+
+/* Drawer */
+.cart{ position:fixed; top:0; right:0; bottom:0; width:392px; max-width:88vw; background:#fff;
+       transform:translateX(110%); transition:.3s ease; z-index:1002; display:grid;
+       grid-template-rows:auto 1fr auto; border-left:1px solid var(--border) }
+.cart.active{ transform:translateX(0) }
+
+/* Header */
+.cart-hd{ display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--border) }
+.cart-title{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; letter-spacing:.1px }
+.cart-title i{ font-size:15px }
+.cart-close{ cursor:pointer; font-size:18px; color:#222 }
+
+/* Body */
+.cart-bd{ padding:14px 14px 0; overflow:auto; scrollbar-width:none; -ms-overflow-style:none }
+.cart-bd::-webkit-scrollbar{ width:0; height:0 }
+
+/* Cart rows */
+.c-items{ display:flex; flex-direction:column; gap:12px; margin-bottom:12px }
+.c-row{
+  display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:start;
+  background:#fff; border:1px solid #ededed; border-radius:16px; padding:12px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03) inset;
+}
+.c-thumb{ width:64px; height:64px; object-fit:contain; background:#FFB347; border-radius:12px }
+.c-mid{ min-width:0 }
+.c-title{
+  font-weight:800; font-size:14px; line-height:1.3; margin:0;
+  white-space:normal; overflow:visible; max-width:220px; word-break:break-word;
+}
+.c-sub{ font-size:12px; color:#6f6f6f; margin:4px 0 8px }
+.c-right{ display:flex; align-items:center; gap:10px }
+
+/* right-side stacked prices */
+.c-prices{ display:flex; flex-direction:column; align-items:flex-end; line-height:1.05; margin-right:2px; min-width:72px }
+.c-mrp{ font-size:11px; color:#8f8f8f; text-decoration:line-through }
+.c-price{ font-weight:900; font-size:14px; color:#1f1f1f }
+
+.c-trash{ border:none; background:transparent; color:#b5b5b5; width:30px; height:30px; border-radius:8px; cursor:pointer }
+.c-trash:hover{ color:#222 }
+
+/* Qty pill */
+.qty{
+  display:flex; align-items:center; gap:0;
+  border:1.5px solid #121212; border-radius:9999px;
+  padding:4px; background:#fff; height:40px;
+}
+.qty .dec,.qty .inc{
+  border:0; cursor:pointer; height:32px; min-width:40px;
+  border-radius:10px; font-weight:900; font-size:16px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+}
+.qty .dec{ background:#e9e9e9; color:#222 }
+.qty.is-single .dec{ background:#efefef; color:#9a9a9a }
+.qty .count{ width:33px; text-align:center; font-weight:700; font-size:14px; color:#1f1f1f }
+.qty .inc{ background:#3e2723; color:#fff }
+
+/* Sections */
+.cart-section{ border-top:1px solid var(--border); margin:14px -14px 0; padding:10px }
+.sec-title{ font-weight:800; font-size:14px; margin:0 0 12px }
+
+/* Coupon band */
+.coupon-band{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  border:1px solid #e7efe7; border-radius:14px; padding:14px 16px; background:#fff;
+}
+.coupon-left{ display:flex; align-items:center; gap:10px }
+.coupon-left .icon{
+  width:22px; height:22px; display:grid; place-items:center;
+  border-radius:9999px; background:#e9f7ea; color:#138a00
+}
+.coupon-text{ display:flex; flex-direction:column; line-height:1.2 }
+.coupon-main{ font-weight:800; color:#138a00; font-size:14px }
+.coupon-sub{ font-size:12px; color:#666 }
+.coupon-apply{ padding:6px 12px; border:1px solid #cfd8cf; border-radius:12px; background:#fff; font-weight:800; font-size:12px; cursor:pointer }
+.applied-row{ display:flex; align-items:center; gap:8px; color:#0a7f00; font-weight:700; font-size:13px; margin-top:10px }
+.applied-row i{ color:#0a7f00 }
+
+/* OFFERS — Yogabar style */
+.offers-wrap{ border:1px solid var(--border); border-radius:14px; padding:12px; background:#fff }
+.offers-head{ font-weight:800; color:#138a00; margin:0 0 10px }
+.offer-list{ display:flex; gap:12px; overflow:auto; padding-bottom:6px; scroll-snap-type:x mandatory }
+.offer-card{
+  flex:0 0 150px; border:1px solid #e9e9e9; border-radius:14px; padding:10px;
+  display:flex; flex-direction:column; gap:8px; background:#fff; scroll-snap-align:start
+}
+.offer-thumb{ width:100%; height:76px; object-fit:cover; background:#f7f7f7; border-radius:10px }
+.offer-title{ font-size:12px; font-weight:800; line-height:1.2; min-height:32px }
+.offer-price{ display:flex; align-items:center; justify-content:space-between; font-size:12px }
+.offer-old{ text-decoration:line-through; color:#777 }
+.offer-cta,
+.offer-qty{
+  height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; cursor:pointer
+}
+.offer-cta{ border:1px solid #2b8a00; background:#fff }
+.offer-qty{ border:1.5px solid #121212; gap:6px; padding:0 4px }
+.offer-qty .dec,.offer-qty .inc{
+  height:26px; min-width:28px; border:0; border-radius:8px; font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center; cursor:pointer
+}
+.offer-qty .dec{ background:#e9e9e9 }
+.offer-qty .inc{ background:#16271b; color:#fff }
+.offer-qty .count{ min-width:20px; text-align:center; font-weight:800 }
+
+/* Footer */
+.cart-ft{ border-top:1px solid var(--border); background:#fff; padding:12px 14px; display:grid; gap:10px }
+.total-line{ display:flex; align-items:center; justify-content:space-between }
+.total-left{ display:flex; flex-direction:column }
+.total-left small{ color:#666 }
+.checkout{ width:100%; background:#FFA500; color:#fff; border:none; border-radius:9999px; padding:12px 16px; font-weight:900; cursor:pointer }
+.secured{ text-align:center; font-size:11px; color:#666 }
+
+/* Grid (products) */
+.yo-products{ padding:40px 0 }
+.yo-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:var(--card-gap);  margin:0 auto }
+.yo-card{ position:relative; display:flex; flex-direction:column }
+
+/* Arch image + hover zoom */
+.yo-arch {
+  width:100%; aspect-ratio:3/4; background:var(--arch);
+  border-radius:50% 50% 0 0 / 32% 32% 0 0; overflow:hidden; position:relative;
+}
+.yo-arch img{ width:100%; height:100%; object-fit:contain; display:block; transition:transform .4s ease }
+.yo-arch:hover img{ transform:scale(1.08) }
+
+/* Badge */
+.yo-badge{
+  position:absolute; top:12px; right:12px;
+  background:#0a7f00; color:#fff; padding:6px 14px; font-size:12px; font-weight:800;
+  text-transform:uppercase; border-radius:30px; letter-spacing:.8px; line-height:1.2;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+
+/* Product info */
+.yo-info{ padding:14px 6px 0 }
+.yo-title{ margin:12px 0 8px; line-height:1.2; min-height:48px; display:-webkit-box;  -webkit-box-orient:vertical; overflow:hidden }
+.yo-title a{ color:var(--ink); text-decoration:none; font-weight:800; font-size:20px }
+.yo-card:hover .yo-title a{ text-decoration:underline }
+.yo-price{ margin:0 0 4px; font-size:20px; font-weight:900; color:#1a1a1a }
+.yo-price .old{ text-decoration:line-through; color:#8a7b6f; font-weight:600; margin-right:8px; font-size:18px }
+.yo-tax{ margin:0 0 12px; font-size:13px; color:#777 }
+.yo-actions{ margin-top:auto }
+.yo-cta,.qty.yo-qty{ width:100%; height:48px; border-radius:9999px; display:flex; align-items:center; justify-content:center }
+.yo-cta{ border:none; background:#FFA500; color:#fff; font-weight:900; font-size:17px; cursor:pointer }
+.yo-qty{ border:1.5px solid #000; background:#fff; gap:14px }
+.yo-qty .inc{ background:var(--pill); color:#fff }
+.yo-qty .dec{ background:var(--pill); color:#fff }
+.yo-qty.is-single .dec{ background:var(--pill-muted); color:var(--pill-muted-ink) }
+
+@media (max-width:1200px){ .yo-grid{ grid-template-columns:repeat(3,1fr) } }
+@media (max-width:900px){  .yo-grid{ grid-template-columns:repeat(2,1fr) } }
+@media (max-width:560px){  .yo-grid{ grid-template-columns:1fr } }
+</style>
+<style>
+/* === Cart sidebar items === */
+.cart-sidebar .cart-body{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.cart-sidebar .cart-empty{ text-align:center; color:#777; margin:24px 0; }
+.cart-sidebar .cart-items{
+  flex:1; overflow:auto;
+  display:flex; flex-direction:column; gap:12px;
+}
+.cart-sidebar .cart-item{
+  display:flex; gap:10px; align-items:center;
+  border-bottom:1px solid #eee; padding:8px 0;
+}
+.cart-sidebar .thumb{
+  width:56px; height:56px; object-fit:contain;
+  background:#f6f6f6; border-radius:8px;
+}
+.cart-sidebar .meta{ flex:1; }
+.cart-sidebar .ci-title{ font-weight:700; font-size:14px; line-height:1.2; margin-bottom:4px; }
+.cart-sidebar .ci-price{ font-weight:700; font-size:14px; margin-bottom:6px; }
+.cart-sidebar .qty-controls{
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid #ddd; border-radius:20px; padding:4px 8px;
+}
+.cart-sidebar .qty-controls button{
+  border:none; background:transparent; font-size:18px;
+  width:24px; height:24px; cursor:pointer;
+}
+.cart-sidebar .remove{
+  border:none; background:transparent; font-size:20px; line-height:1;
+  padding:4px; cursor:pointer;
+}
+.cart-sidebar .cart-footer{
+  border-top:1px solid #ddd; padding-top:12px;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+.cart-sidebar .cart-footer .subtotal{ font-weight:800; }
+#checkoutBtn{
+  background:#FFA500; color:#fff; border:none; border-radius:9999px;
+  padding:10px 16px; font-weight:800;
+}
+#continueShopping2{
+  background:transparent; border:1px solid #ccc; border-radius:9999px;
+  padding:10px 14px;
+}
+/* Make + / − controls black inside cart */
+.cart-sidebar .qty-controls{
+  border: 1.5px solid #000;        /* black outline */
+}
+
+.cart-sidebar .qty-controls button{
+  color: #000 !important;          /* black symbols */
+  font-weight: 900;                /* bolder + / − */
+}
+
+/* (optional) darker on hover without changing color */
+.cart-sidebar .qty-controls button:hover{
+  opacity: .85;
+}
+/* ==== Cart list: Yogabar-like typography & alignment ==== */
+
+
+
+</style>
+
+
+</head>
+<body>
+   <!-- Header section start -->
+<header class="yonutri-navbar">
+    <div class="navbar-top">
+      <div class="nav-left">
+        <a href="#" class="shop-link"><i class="fas fa-arrow-up-right-from-square"></i> SHOP</a>
+      </div>
+
+      <div class="nav-center">
+        <a href="index.html" class="logo-link">
+  <img src="images/WhatsApp Image 2025-08-08 at 9.47.38 AM.jpeg" alt="Yo Nutri Logo" class="nav-logo" />
+</a>
+
+      </div>
+      <div class="nav-right">
+  <a href="#" class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+  <a href="login.html" id="userIcon"><i class="fa-solid fa-user"></i></a>
+<a href="#" id="cartIcon">CART <i class="header-icon fa-solid fa-cart-shopping"></i></a>
+  
+</div>
+    </div>
+    <!-- HIDDEN SEARCH BAR start here -->
+<div class="search-bar" id="searchBar">
+  <input type="text" placeholder="Search" />
+  <span class="close-search" id="closeSearch">&times;</span>
+</div>
+    </div>
+  </header> 
+  <!-- shop section startToggleable Category Menu -->
+   <!-- SHOP HIDDEN PANEL -->
+<!-- SHOP HIDDEN PANEL -->
+<div class="shop-panel" id="shopPanel">
+  <div class="shop-panel-content">
+    <!-- Left Menu -->
+     <a href="#" class="shop-link">
+    <div class="shop-sidebar">
+      <h5>SHOP BY CATEGORY</h5>
+    </div></a>
+
+    <!-- Right Grid -->
+       <div class="category-grid">
+    <a href="" class="shop-link"><div class="category-item">
+  <span>New Launches & Offers</span>
+  <img src="../new Yo! Nutri/images/image (1).png" alt="New Launches">
+</div></a>
+   <a href="" class="shop-link"><div class="category-item">
+  <span>All Products</span>
+  <img src="../new Yo! Nutri/images/image (2).png" alt="All Products">
+</div></a>
+   <a href="" class="shop-link"><div class="category-item">
+  <span>Protein</span>
+  <img src="images/Photo1 (3).jpeg" alt="Protein">
+</div></a>
+  <a href="" class="shop-link"><div class="category-item">
+  <span>Bars</span>
+  <img src="images/Photo1 (4).jpeg" alt="Bars">
+</div></a>
+<a href="" class="shop-link"><div class="category-item">
+  <span>Bars</span>
+  <img src="images/Photo1 (4).jpeg" alt="Bars">
+</div></a>
+  <a href="" class="shop-link"><div class="category-item">
+  <span>Protein</span>
+  <img src="images/Photo1 (3).jpeg" alt="Protein">
+</div></a>
+  <a href="" class="shop-link"><div class="category-item">
+  <span>Protein</span>
+  <img src="images/Photo1 (3).jpeg" alt="Protein">
+</div></a>
+  <a href="" class="shop-link"><div class="category-item">
+  <span>Protein</span>
+  <img src="images/Photo1 (3).jpeg" alt="Protein">
+</div></a>
+ <a href="" class="shop-link"><div class="category-item">
+  <span>All Products</span>
+  <img src="images/Photo1 (2).jpeg" alt="All Products">
+</div></a>
+<a href="" class="shop-link"><div class="category-item">
+  <span>Why Protein</span>
+  <img src="images/Photo1 (4).jpeg" alt="Bars">
+</div></a>
+</div>
+  </div>
+</div>
+
+  <!-- side bar of add to cart section -->
+    <!--<div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3> <i class="header-icon fa-solid fa-cart-shopping"></i> Your Cart</h3>
+           
+        </div>
+        <div class="cart-body">
+         <i class="header-icon fa-solid fa-cart-shopping"></i>
+        <p>Your cart is currently empty</p>
+        <button id="continueShopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Overlay for sidebar -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Main hero section start -->
+<section class="hero-section">
+  <div id="heroCarousel" class="carousel slide " data-bs-ride="carousel" data-bs-interval="3000">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images/image_3.png" class="d-block w-100" alt="Banner Image 1">
+      </div>
+      <div class="carousel-item">
+        <img src="images/image_2.png" class="d-block w-100" alt="Banner Image 2">
+      </div>
+      <div class="carousel-item">
+        <img src="images/image_1.png" class="d-block w-100" alt="Banner Image 3">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+<aside class="cart" id="cart">
+  <div class="cart-hd">
+    <div class="cart-title">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="cartTitle">Your cart · 0 item</span>
+    </div>
+    <i class="fa-solid fa-xmark cart-close" id="closeCart" title="Close"></i>
+  </div>
+
+  <div class="cart-bd">
+    <div class="c-items" id="cartItems"></div>
+
+    <!-- Offers & Rewards -->
+    <div class="cart-section">
+      <div class="sec-title">Offers & Rewards</div>
+
+      <!-- Coupon band -->
+      <div id="couponBand" class="coupon-band" style="display:none">
+        <div class="coupon-left">
+          <div class="icon"><i class="fa-solid fa-badge-percent"></i></div>
+          <div class="coupon-text">
+            <span id="couponMain" class="coupon-main">Save ₹0.00</span>
+            <span class="coupon-sub">with '<b>SUMMER10</b>'</span>
+            <span class="coupon-sub">View other coupons ›</span>
+          </div>
+        </div>
+        <button id="applyCouponBtn" class="coupon-apply" type="button">Apply</button>
+      </div>
+
+      <!-- Applied message -->
+      <div id="appliedRow" class="applied-row" style="display:none">
+        <i class="fa-regular fa-circle-check"></i>
+        <span><span id="appliedSavings">₹0</span> total savings · 1 applied</span>
+      </div>
+    </div>
+
+    <!-- Special offers -->
+    <div class="cart-section">
+      <div class="offers-wrap">
+        <div class="offers-head">Special Offers For You</div>
+        <div class="offer-list" id="offerList"></div>
+      </div>
+
+      <label class="applied-row" style="margin-top:10px;color:#444;font-weight:600">
+        <input type="checkbox" checked style="accent-color:#0a7f00;margin-right:8px"> Keep me posted about sales and offers
+      </label>
+    </div>
+  </div>
+
+  <div class="cart-ft">
+    <div class="total-line">
+      <div class="total-left">
+        <strong id="totalRupees">₹0</strong>
+        <small>Estimated total</small>
+      </div>
+      <div></div>
+    </div>
+    <button id="checkoutBtn" class="checkout" type="button">Checkout</button>
+    <div class="secured">🔒 Secured by <b>shopflo</b></div>
+  </div>
+</aside>
+
+<!--marquee-section-->
+<section class="marquee-section">
+            <div class="marquee-content">
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+            </div>
+        </section>
+
+<!--Our Products section-->
+
+<!-- PRODUCTS -->
+<section class="yo-products">
+  <div class="yo-grid">
+    <article class="yo-card" data-sku="choc500" data-pack="Pack of 6">
+      <div class="yo-arch"><a href="../new Yo! Nutri/product-detail.html"><img src="../new Yo! Nutri/images/original.jpg" alt=""></a></div>
+      <span class="yo-badge">NEW</span>
+      <div class="yo-info">
+        <h3 class="yo-title"><a href="../new Yo! Nutri/product-detail.html">ProClean Plant Protein with Monk Fruit (Chocolate) 500g</a></h3>
+        <p class="yo-price"><span class="old">Rs. 1,850.00</span> Rs. 1,299.00</p>
+        <p class="yo-tax">Inclusive of All Taxes</p>
+      </div>
+      <div class="yo-actions">
+        <button class="yo-cta" type="button">Add to cart</button>
+        <div class="qty yo-qty" hidden>
+          <button class="dec" type="button" aria-label="Decrease">−</button>
+          <span class="count">1</span>
+          <button class="inc" type="button" aria-label="Increase">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="yo-card" data-sku="unflav500" data-pack="Pack of 6">
+      <div class="yo-arch"><a href="../new Yo! Nutri/product-detail.html"><img src="../new Yo! Nutri/images/original.jpg" alt=""></a></div>
+      <span class="yo-badge">NEW</span>
+      <div class="yo-info">
+        <h3 class="yo-title"><a href="../new Yo! Nutri/product-detail.html">ProClean Plant Protein (Unflavoured) 500g</a></h3>
+        <p class="yo-price"><span class="old">Rs. 1,750.00</span> Rs. 1,199.00</p>
+        <p class="yo-tax">Inclusive of All Taxes</p>
+      </div>
+      <div class="yo-actions">
+        <button class="yo-cta" type="button">Add to cart</button>
+        <div class="qty yo-qty" hidden>
+          <button class="dec" type="button" aria-label="Decrease">−</button>
+          <span class="count">1</span>
+          <button class="inc" type="button" aria-label="Increase">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="yo-card" data-sku="coffee500" data-pack="Pack of 6">
+      <div class="yo-arch"><a href="../new Yo! Nutri/product-detail.html"><img src="../new Yo! Nutri/images/original.jpg" alt=""></a></div>
+      <span class="yo-badge">NEW</span>
+      <div class="yo-info">
+        <h3 class="yo-title"><a href="../new Yo! Nutri/product-detail.html">ProClean Plant Protein with Monk Fruit (Coffee) 500g</a></h3>
+        <p class="yo-price"><span class="old">Rs. 1,850.00</span> Rs. 1,299.00</p>
+        <p class="yo-tax">Inclusive of All Taxes</p>
+      </div>
+      <div class="yo-actions">
+        <button class="yo-cta" type="button">Add to cart</button>
+        <div class="qty yo-qty" hidden>
+          <button class="dec" type="button" aria-label="Decrease">−</button>
+          <span class="count">1</span>
+          <button class="inc" type="button" aria-label="Increase">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="yo-card" data-sku="mango26g" data-pack="Pack of 6">
+      <div class="yo-arch"><a href="../new Yo! Nutri/product-detail.html"><img src="../new Yo! Nutri/images/original.jpg" alt=""></a></div>
+      <span class="yo-badge">NEW</span>
+      <div class="yo-info">
+        <h3 class="yo-title"><a href="../new Yo! Nutri/product-detail.html">26g Protein Shake Mango Rizz</a></h3>
+        <p class="yo-price"><span class="old">Rs. 890.00</span> Rs. 840.00</p>
+        <p class="yo-tax">Inclusive of All Taxes</p>
+      </div>
+      <div class="yo-actions">
+        <button class="yo-cta" type="button">Add to cart</button>
+        <div class="qty yo-qty" hidden>
+          <button class="dec" type="button" aria-label="Decrease">−</button>
+          <span class="count">1</span>
+          <button class="inc" type="button" aria-label="Increase">+</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+    
+
+
+
+
+<!--recommended section-->
+<!-- ============ YO NUTRI: ARCH PRODUCT GRID ============ -->
+<section class="yn-arch-grid">
+  <h2 class="yn-grid-title">You'll definitely love this!</h2>
+
+  <div class="yn-grid">
+
+    <!-- Card 1 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/chocolate1.png" alt="ProClean Chocolate">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/chocolate2.png" alt="ProClean Unflavoured">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/chocolate3.png" alt="ProClean Coffee">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/chocolate4.png" alt="Mango Rizz Shake">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="yn-arch-grid">
+
+
+  <div class="yn-grid">
+
+    <!-- Card 1 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/roasted1.png" alt="ProClean Chocolate">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/roasted2.png" alt="ProClean Unflavoured">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/roasted3.png" alt="ProClean Coffee">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/roasted4.png" alt="Mango Rizz Shake">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="yn-arch-grid">
+  
+  <div class="yn-grid">
+
+    <!-- Card 1 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/protein1.png" alt="ProClean Chocolate">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/protein2.png" alt="ProClean Unflavoured">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/nut butter1.png" alt="ProClean Coffee">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="yn-card">
+      <span class="yn-badge upcoming">UPCOMING</span>
+      <div class="yn-arch">
+        <img src="../new Yo! Nutri/images/nut butter2.png" alt="Mango Rizz Shake">
+        <button class="yn-btn">Let’s Explore!</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+
+
+
+<!--testimonials-->
+<section class="flavour-section">
+  <div class="flavour-content">
+    <h2>Simple Ideology. <br><span>Bold Flavours.</span></h2>
+
+    
+</div>
+      <div class="slider-track">
+        <div class="card" style="width: 20rem;">
+          <div class="video-wrapper">
+            <video muted loop preload="none" poster="images/thumb1.jpg" playsinline>
+              <source src="images/19ba4ffb2a464fd198bd2d4d1f880eb2.mp4" type="video/mp4" />
+            </video>
+            <div class="video-text">Influenced by Yoga. <br>Made by Experts.</div>
+          </div>
+        </div>
+
+        <div class="card" style="width: 20rem;">
+          <div class="video-wrapper">
+            <video muted loop preload="none" poster="images/thumb1.jpg" playsinline>
+              <source src="images/824cef0fd5f64a97bfd2b3cc9d47ba2a.mp4" type="video/mp4" />
+            </video>
+            <div class="video-text">Did you know maida <br>is also called 'white poison'?</div>
+          </div>
+        </div>
+
+        <div class="card" style="width: 20rem;">
+          <div class="video-wrapper">
+            <video muted loop preload="none" poster="images/thumb1.jpg" playsinline>
+              <source src="images/bdf74f33742c4f8c81b8a0536a03e375.mp4" type="video/mp4" />
+            </video>
+            <div class="video-text">Your protein needs <br>depend on your lifestyle.</div>
+          </div>
+        </div>
+
+        <div class="card" style="width: 20rem;">
+          <div class="video-wrapper">
+            <video muted loop preload="none" poster="images/thumb1.jpg" playsinline>
+              <source src="images/dfb8c60859194987bb4389334b1ab7eb.mp4" type="video/mp4" />
+            </video>
+            <div class="video-text">Did you know there are <br>two types of sugars?</div>
+          </div>
+        </div>
+
+        <div class="card" style="width: 20rem;">
+          <div class="video-wrapper">
+            <video muted loop preload="none" poster="images/thumb1.jpg" playsinline>
+              <source src="images/ef01ce38be5949b4b6dab31c8244ed88.mp4" type="video/mp4" />
+            </video>
+            <div class="video-text">India's Best-Selling Dark Chocolate<br>Muesli, for a reason</div>
+          </div>
+        </div>
+      </div>
+
+     <!-- Add AFTER slider-track -->
+<div class="slider-controls">
+  <button class="slider-btn left-btn" aria-label="Left">
+    <svg viewBox="0 0 24 24">
+      <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+    </svg>
+  </button>
+
+  <button class="slider-btn right-btn" aria-label="Right">
+    <svg viewBox="0 0 24 24">
+      <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+    </svg>
+  </button>
+    </div>
+  </div>
+  
+</section>
+
+<!--footer image-->
+<section class="footer-banner hero-section">
+  <div class="hero-background">
+    <img src="../new Yo! Nutri/images/footeer2.jpg" alt="Footer Banner Image">
+  </div>
+</section>
+
+
+<section class="marquee-section">
+            <div class="marquee-content">
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+            </div>
+        </section>
+
+
+<!-- fotter section start here  -->
+<footer class="custom-footer">
+  <div class="footer-wrapper">
+    <!-- Logo + Description -->
+    <div class="footer-column logo-column">
+      <div class="logo-circle">
+        <img src="images/WhatsApp Image 2025-08-08 at 9.47.38 AM.jpeg" alt="Yo! Nutri Logo">
+      </div>
+      <p>
+        We're a nutrition-led food company that prides itself in making lip-smacking food that's good for you. All without any artificial colours, chemicals or preservatives. IYKYK. And if you don't, what are you waiting for? Go on and try some!
+      </p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+   
+    <!-- SHOP -->
+    <div class="footer-column">
+      <h4>SHOP</h4>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">New Launches & Offers</a></li>
+        <li><a href="#">Protein</a></li>
+        <li><a href="#">Bars</a></li>
+      </ul>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-column">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="#">Shipping & Delivery</a></li>
+        <li><a href="#">Terms and Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-column">
+      <h4>CONTACT US</h4>
+      <p>Ph: +919606030616</p>
+      <p>Available Mon to Sat: 10 AM – 6 PM</p>
+      <p>Email: <a href="mailto:hello@yonutri.in" style="color: aliceblue;">hello@yonutri.in</a></p>
+      <p>We try to respond within 48 hours.</p>
+    </div>
+  </div>
+
+  <hr>
+  <p class="quote">Who needs a magic wand when you've got our protein bars? They'll turn your cravings into happy little lettuce leaves. Poof!</p>
+  <hr>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Yo! Nutri.</p>
+  </div>
+</footer>
+<section class="marquee-section">
+            <div class="marquee-content">
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+                <span>ALL ABOARD THE YUM EXPRESS • OM NOM NOM YUM • </span>
+            </div>
+        </section>
+
+
+
+<!--script for testimonial video-->
+<script>
+  
+
+  const track = document.querySelector('.slider-track');
+  const leftBtn = document.querySelector('.left-btn');
+  const rightBtn = document.querySelectorAll('.right-btn')[0];
+  const cards = document.querySelectorAll('.slider-track .card');
+
+  let currentIndex = 0;
+  const visibleCards = 4;
+  const totalCards = cards.length;
+
+  function getCardWidth() {
+    return cards[0].offsetWidth + 20; // include gap
+  }
+
+  function updateSlider() {
+    const offset = currentIndex * getCardWidth();
+    track.style.transform = translateX(-$);
+  }
+
+  rightBtn.addEventListener('click', () => {
+    if (currentIndex < totalCards - visibleCards) {
+      currentIndex++;
+      updateSlider();
+    }
+  });
+
+  leftBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateSlider();
+    }
+  });
+
+  window.addEventListener('resize', updateSlider);
+
+  // Hover play
+  document.querySelectorAll('.slider-track video').forEach(video => {
+    video.addEventListener('mouseenter', () => video.play());
+    video.addEventListener('mouseleave', () => {
+      video.pause();
+      video.currentTime = 0;
+    });
+  });
+</script>
+
+
+<!--shop popup button-->
+<!-- SHOP MODAL -->
+<!-- SHOP Button in Navbar -->
+
+
+<!-- SHOP Modal -->
+<!-- CATEGORY MENU SECTION -->
+
+
+
+
+<!--shop popup button script-->
+<script>
+  // hide sction of shop start 
+  const shopLink = document.querySelector('.shop-link');
+  const categoryMenu = document.getElementById('categoryMenu');
+
+  shopLink.addEventListener('click', function (e) {
+    e.preventDefault(); // Prevent page jump
+    categoryMenu.classList.toggle('show');
+  });
+
+  // Optional: Hide category menu when clicking outside
+  document.addEventListener('click', function (e) {
+    if (!categoryMenu.contains(e.target) && !shopLink.contains(e.target)) {
+      categoryMenu.classList.remove('show');
+    }
+  });
+
+</script>
+
+
+<!-- script section start -->
+    <script> 
+
+  // Get the elements
+  const cartIcon = document.getElementById('cartIcon');
+  const cartSidebar = document.getElementById('cartSidebar');
+  const closeCart = document.getElementById('closeCart');
+  const overlay = document.getElementById('overlay');
+  const continueShopping = document.getElementById('continueShopping');
+
+  // Open sidebar on cart icon click
+  cartIcon.addEventListener('click', function (e) {
+    e.preventDefault(); // Prevent link from jumping
+    cartSidebar.classList.add('active');
+    overlay.classList.add('active');
+  });
+
+  // Close sidebar on close icon
+  closeCart.addEventListener('click', function () {
+    cartSidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+
+  // Close sidebar on overlay click
+  overlay.addEventListener('click', function () {
+    cartSidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+  // ✅ Close when "Continue Shopping" is clicked
+  continueShopping.addEventListener('click', function() {
+    cartSidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+
+</script>  
+<!-- this for hero image -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> 
+
+<script>
+  // Remove duplicate declarations
+  
+  // hide section of shop start 
+document.querySelector('.shop-link').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('shopPanel').classList.toggle('show');
+});
+
+// hidden search start here
+    const searchIcon = document.querySelector('.search-icon');
+const searchBar = document.getElementById('searchBar');
+const closeSearch = document.getElementById('closeSearch');
+
+searchIcon.addEventListener('click', function(e) {
+  e.preventDefault();
+  searchBar.classList.add('show');
+  searchBar.querySelector('input').focus(); // focus on input
+});
+
+closeSearch.addEventListener('click', function() {
+  searchBar.classList.remove('show');
+});
+</script>
+
+
+<!--navbar-->
+<script> 
+let lastScrollY = window.scrollY;
+const navbar = document.querySelector('.yonutri-navbar');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > lastScrollY) {
+    // Scrolling down → hide navbar
+    navbar.classList.add('hidden');
+  } else {
+    // Scrolling up → show navbar
+    navbar.classList.remove('hidden');
+  }
+  lastScrollY = window.scrollY;
+});
+
+</script>
+<!--cart section script-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+  const overlay  = document.getElementById('overlay');
+  const drawer   = document.getElementById('cart');
+  const closeBtn = document.getElementById('closeCart');
+  const itemsEl  = document.getElementById('cartItems');
+  const titleEl  = document.getElementById('cartTitle');
+  const totalEl  = document.getElementById('totalRupees');
+  const cartIcon = document.getElementById('cartIcon');
+
+  const couponBand = document.getElementById('couponBand');
+  const couponMain = document.getElementById('couponMain');
+  const applyCouponBtn = document.getElementById('applyCouponBtn');
+  const appliedRow = document.getElementById('appliedRow');
+  const appliedSavings = document.getElementById('appliedSavings');
+
+  // Coupon config
+  const COUPON_CODE = 'SUMMER10';
+  const COUPON_MIN  = 2000;    // show band at/above
+  const COUPON_SAVE = 203.90;  // headline text in band
+  const APPLIED_SAVE = 100.00; // actual discount after apply
+
+  const openCart  = ()=>{ drawer.classList.add('active'); overlay.classList.add('active'); };
+  const closeCart = ()=>{ drawer.classList.remove('active'); overlay.classList.remove('active'); };
+
+  overlay.addEventListener('click', closeCart);
+  closeBtn.addEventListener('click', closeCart);
+  cartIcon.addEventListener('click', e=>{ e.preventDefault(); openCart(); });
+
+  const fmtINR = (n)=> '₹' + Number(n).toLocaleString('en-IN');
+
+  // Build products from product cards
+  const cards = [...document.querySelectorAll('.yo-card')];
+  const products = {};
+  cards.forEach(card => {
+    const sku = card.dataset.sku;
+    const pack = card.dataset.pack || '';
+    const title = card.querySelector('.yo-title').innerText.trim();
+    const img = card.querySelector('.yo-arch img').getAttribute('src');
+
+    const priceText = card.querySelector('.yo-price').innerText;
+    const matches = [...priceText.matchAll(/Rs\.\s*([\d,]+(?:\.\d{1,2})?)/g)];
+    const mrp   = matches.length >= 2 ? parseFloat(matches[0][1].replace(/,/g,'')) : null;
+    const price = matches.length ? parseFloat(matches[matches.length-1][1].replace(/,/g,'')) : 0;
+
+    products[sku] = { sku, title, pack, img, price, mrp, qty:0, card };
+  });
+
+  // --- SPECIAL OFFERS (Yogabar-style) ---
+  const offerList = document.getElementById('offerList');
+
+  const offers = [
+    { sku:'minis4g',  title:'Protein Minis, 4g Choco…', img:'images/original.jpg', mrp:480, price:432,   pack:'Special Offer' },
+    { sku:'powerup',  title:'Power Up Choco Peanut…',   img:'images/original.jpg', mrp:399, price:359.1, pack:'Special Offer' },
+  ];
+
+  // Add offers to products map
+  offers.forEach(o=>{
+    if(!products[o.sku]) products[o.sku] = { ...o, qty:0, card:null };
+  });
+
+  function renderOffers(){
+    offerList.innerHTML = offers.map(o=>{
+      const p = products[o.sku];
+      const showQty = p.qty > 0;
+      return `
+        <div class="offer-card" data-sku="${p.sku}">
+          <img class="offer-thumb" src="${p.img}" alt="">
+          <div class="offer-title">${p.title}</div>
+          <div class="offer-price">
+            <span class="offer-old">${fmtINR(p.mrp)}</span>
+            <span>${fmtINR(p.price)}</span>
+          </div>
+          ${showQty ? `
+            <div class="offer-qty">
+              <button class="dec" type="button" aria-label="Decrease">−</button>
+              <span class="count">${p.qty}</span>
+              <button class="inc" type="button" aria-label="Increase">+</button>
+            </div>
+          ` : `
+            <button class="offer-cta" type="button">+ ADD</button>
+          `}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Cart state
+  const cart = new Map();
+  let couponApplied = false;
+
+  function updateHeaderCount(){
+    const count = [...cart.values()].reduce((s,p)=> s + p.qty, 0);
+    titleEl.textContent = `Your cart · ${count} ${count === 1 ? 'item' : 'items'}`;
+  }
+
+  function renderSidebar(){
+    itemsEl.innerHTML = [...cart.values()].map(p => `
+      <div class="c-row" data-sku="${p.sku}">
+        <img class="c-thumb" src="${p.img}" alt="">
+        <div class="c-mid">
+          <h3 class="c-title" title="${p.title}">${p.title}</h3>
+          <div class="c-sub">${p.pack || ''}</div>
+          <div class="qty ${p.qty === 1 ? 'is-single' : ''}">
+            <button class="dec" type="button" aria-label="Decrease">−</button>
+            <span class="count">${p.qty}</span>
+            <button class="inc" type="button" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <div class="c-right">
+          <div class="c-prices">
+            ${p.mrp && p.mrp > p.price ? `<div class="c-mrp">${fmtINR(p.mrp)}</div>` : ``}
+            <div class="c-price">${fmtINR(p.price)}</div>
+          </div>
+          <button class="c-trash" title="Remove"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+    `).join('');
+
+    let subtotal = [...cart.values()].reduce((s,p)=> s + p.qty*p.price, 0);
+
+    if (subtotal >= COUPON_MIN && !couponApplied){
+      couponBand.style.display = 'flex';
+      couponMain.textContent = `Save ${fmtINR(COUPON_SAVE)} with '${COUPON_CODE}'`;
+      appliedRow.style.display = 'none';
+    } else if (couponApplied){
+      couponBand.style.display = 'none';
+      appliedRow.style.display = 'flex';
+      appliedSavings.textContent = fmtINR(APPLIED_SAVE);
+      subtotal = Math.max(0, subtotal - APPLIED_SAVE);
+    } else {
+      couponBand.style.display = 'none';
+      appliedRow.style.display = 'none';
+    }
+
+    totalEl.textContent = fmtINR(subtotal);
+    updateHeaderCount();
+    renderOffers(); // keep offers in sync
+  }
+
+  function syncCardQty(p){
+    if (p.card){
+      const actions = p.card.querySelector('.yo-actions');
+      const btn = actions.querySelector('.yo-cta');
+      const pill = actions.querySelector('.yo-qty');
+      const count = pill.querySelector('.count');
+
+      if (p.qty > 0){
+        btn.hidden = true; pill.hidden = false;
+        count.textContent = p.qty;
+        pill.classList.toggle('is-single', p.qty === 1);
+      } else {
+        btn.hidden = false; pill.hidden = true;
+      }
+    }
+  }
+
+  // Grid add/qty handlers
+  cards.forEach(card => {
+    const sku = card.dataset.sku;
+
+    card.querySelector('.yo-cta').addEventListener('click', () => {
+      const p = products[sku];
+      p.qty = (cart.get(sku)?.qty || 0) + 1;
+      cart.set(sku, p);
+      syncCardQty(p);
+      renderSidebar();
+      openCart();
+    });
+
+    card.querySelector('.yo-qty').addEventListener('click', e => {
+      const p = products[sku];
+      if (e.target.classList.contains('inc')) {
+        p.qty += 1; cart.set(sku, p);
+      } else if (e.target.classList.contains('dec')) {
+        p.qty -= 1;
+        if (p.qty <= 0) { p.qty = 0; cart.delete(sku); }
+        else { cart.set(sku, p); }
+      } else { return; }
+      syncCardQty(p);
+      renderSidebar();
+    });
+  });
+
+  // Drawer interactions
+  itemsEl.addEventListener('click', e => {
+    const row = e.target.closest('.c-row'); if (!row) return;
+    const sku = row.dataset.sku;
+    const p = products[sku];
+
+    if (e.target.classList.contains('inc')) {
+      p.qty += 1; cart.set(sku, p);
+    } else if (e.target.classList.contains('dec')) {
+      p.qty -= 1;
+      if (p.qty <= 0) { p.qty = 0; cart.delete(sku); }
+      else { cart.set(sku, p); }
+    } else if (e.target.closest('.c-trash')) {
+      p.qty = 0; cart.delete(sku);
+    } else { return; }
+
+    syncCardQty(p);
+    renderSidebar();
+  });
+
+  // Offer interactions
+  offerList.addEventListener('click', e=>{
+    const card = e.target.closest('.offer-card'); if(!card) return;
+    const sku = card.dataset.sku;
+    const p = products[sku];
+
+    if (e.target.classList.contains('offer-cta')) {
+      p.qty = (cart.get(sku)?.qty || 0) + 1;
+      cart.set(sku, p);
+      renderSidebar();
+      openCart();
+    } else if (e.target.classList.contains('inc')) {
+      p.qty += 1; cart.set(sku, p);
+      renderSidebar();
+    } else if (e.target.classList.contains('dec')) {
+      p.qty -= 1;
+      if (p.qty <= 0) { p.qty = 0; cart.delete(sku); }
+      else { cart.set(sku, p); }
+      renderSidebar();
+    }
+  });
+
+  // Apply coupon
+  applyCouponBtn.addEventListener('click', () => {
+    couponApplied = true;
+    renderSidebar();
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => alert('Proceed to checkout…'));
+
+  // Init
+  renderOffers();
+  renderSidebar();
+})();
+</script>
+
+
+</body>
+</html>
